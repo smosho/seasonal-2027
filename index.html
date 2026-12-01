@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four friends, one season</title>
+<style>
+  :root { --ink:#0f2a3d; --muted:#4f6578; --accent:#1e6fa8; --line:#9fc3dc; }
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; }
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+  @font-face { font-family: "Montserrat Alternates"; src: url("fonts/MontserratAlternates-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Montserrat Alternates", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #cfe5f6 0%, #eef6fc 55%, #ffffff 100%);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Full-height mountain landscape behind everything */
+  .landscape {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    height: 100vh; width: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .landscape svg { width: 100%; height: 100%; display: block; }
+
+  /* Falling snow */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flake {
+    position: absolute; top: -10px; border-radius: 50%; background: #fff;
+    animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(var(--drift), 110vh, 0); }
+  }
+
+  main {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .card { width: 100%; max-width: 900px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; font-weight: 600; }
+  p.lead { font-size: 19px; max-width: 640px; margin: 0 auto; }
+  p.sub { font-size: 16px; color: var(--muted); margin: 6px 0 0; }
+
+  h2 { font-size: 14px; font-weight: 600; margin: 34px 0 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+  /* Timeline: names and lines only */
+
+  /* People: small icons */
+  .people { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .person { width: 200px; text-align: center; }
+  .person img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto; background: #cfe3f1; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(15,42,61,.15); }
+  .person h3 { font-size: 16px; font-weight: 600; margin: 10px 0 4px; }
+  .links { font-size: 12px; line-height: 1.6; }
+  .links { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .btn { display: inline-block; white-space: nowrap; min-width: 0; padding: 6px 12px; border-radius: 16px; background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; }
+  .btn:hover { background: #164f7a; }
+
+  footer { margin-top: 30px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 32px; }
+  }
+  /* Timeline: names, bars, dashed guide lines (track column starts at 128px) */
+  .tl { position: relative; max-width: 560px; margin: 0 auto; text-align: left; }
+  .tl-axis { position: relative; height: 22px; }
+  .tl-axis span { position: absolute; top: 0; padding-left: 5px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .tl-guide { position: absolute; top: 22px; bottom: 0; width: 0; border-left: 1px dashed #7f9fb8; pointer-events: none; }
+  .tl-row { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; margin-bottom: 12px; position: relative; z-index: 1; }
+  .tl-row .nm { font-size: 18px; font-weight: 500; }
+  .tl-track { position: relative; height: 12px; background: #d6e7f3; border-radius: 6px; }
+  .tl-bar { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 6px; }
+
+</style>
+</head>
+<body>
+
+<div class="landscape" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#b7d3e7" d="M0,520 L120,380 L240,470 L380,300 L520,460 L660,330 L800,480 L940,310 L1080,470 L1220,350 L1340,450 L1440,400 L1440,900 L0,900 Z"/>
+    <path fill="#ffffff" d="M120.0,380.0 L153.6,405.2 L120.0,426.2 L86.4,419.2 Z"/>
+    <path fill="#ffffff" d="M380.0,300.0 L419.2,344.8 L380.0,360.2 L340.8,347.6 Z"/>
+    <path fill="#ffffff" d="M660.0,330.0 L699.2,372.0 L660.0,383.2 L620.8,366.4 Z"/>
+    <path fill="#ffffff" d="M940.0,310.0 L979.2,354.8 L940.0,370.2 L900.8,357.6 Z"/>
+    <path fill="#ffffff" d="M1220.0,350.0 L1253.6,378.0 L1217.2,394.8 L1180.8,383.6 Z"/>
+    <path fill="#8fb6d3" d="M0,640 L180,520 L340,610 L520,500 L700,640 L880,520 L1060,630 L1240,540 L1440,630 L1440,900 L0,900 Z"/>
+    <path fill="#ffffff" d="M180.0,520.0 L221.6,543.4 L177.4,557.3 L133.2,551.2 Z"/>
+    <path fill="#ffffff" d="M520.0,500.0 L566.8,536.4 L520.0,542.5 L473.2,528.6 Z"/>
+    <path fill="#ffffff" d="M880.0,520.0 L926.8,548.6 L880.0,559.9 L833.2,551.2 Z"/>
+    <path fill="#ffffff" d="M1240.0,540.0 L1292.0,563.4 L1242.6,573.4 L1193.2,563.4 Z"/>
+    <path fill="#ffffff" d="M0,760 Q360,700 720,752 T1440,740 L1440,900 L0,900 Z"/>
+  </svg>
+</div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main>
+  <div class="card">
+
+    <h1>Four friends, one season.</h1>
+    <p class="lead">We are Vesna, Tajda, Klemen and Sašo, looking for seasonal work together, ideally in the same place.</p>
+    <p class="sub">We cook, serve, clean and work hard, and we know how to work as a team.</p>
+
+    <h2>Availability</h2>
+    <div class="tl">
+      <div class="tl-axis">
+        <span style="left:calc(128px + (100% - 128px) * 0); transform:none">20 Dec</span>
+        <span style="left:calc(128px + (100% - 128px) * 0.169); transform:none">Jan</span>
+        <span style="left:calc(128px + (100% - 128px) * 0.606); transform:none">Feb</span>
+        <span style="left:calc(128px + (100% - 128px) * 1); transform:none">1 Mar</span>
+      </div>
+      <div class="tl-guide" style="left:calc(128px + (100% - 128px) * 0)"></div><div class="tl-guide" style="left:calc(128px + (100% - 128px) * 0.169)"></div><div class="tl-guide" style="left:calc(128px + (100% - 128px) * 0.606)"></div><div class="tl-guide" style="left:calc(128px + (100% - 128px) * 1)"></div>
+      <div class="tl-row"><div class="nm">Vesna</div><div class="tl-track"><div class="tl-bar" style="left:16.9%; width:43.7%"></div></div></div>
+      <div class="tl-row"><div class="nm">Tajda</div><div class="tl-track"><div class="tl-bar" style="left:16.9%; width:83.1%"></div></div></div>
+      <div class="tl-row"><div class="nm">Klemen</div><div class="tl-track"><div class="tl-bar" style="left:0%; width:100%"></div></div></div>
+      <div class="tl-row"><div class="nm">Sašo</div><div class="tl-track"><div class="tl-bar" style="left:0%; width:100%"></div></div></div>
+    </div>
+
+    <h2>Who we are</h2>
+    <div class="people">
+      <div class="person">
+        <img src="photos/vesna.jpg" alt="Vesna">
+        <h3>Vesna</h3>
+        <div class="links">
+          <a class="btn" href="cv/Vesna_CV_EN.pdf" download>Download CV (EN)</a>
+          <a class="btn" href="cv/Vesna_Lebenslauf_DE.pdf" download>Download Lebenslauf (DE)</a>
+        </div>
+      </div>
+      <div class="person">
+        <img src="photos/tajda.jpg" alt="Tajda">
+        <h3>Tajda</h3>
+        <div class="links">
+          <a class="btn" href="cv/Tajda_CV_EN.pdf" download>Download CV (EN)</a>
+          <a class="btn" href="cv/Tajda_Lebenslauf_DE.pdf" download>Download Lebenslauf (DE)</a>
+        </div>
+      </div>
+      <div class="person">
+        <img src="photos/klemen.jpg" alt="Klemen">
+        <h3>Klemen</h3>
+        <div class="links">
+          <a class="btn" href="cv/Klemen_CV_EN.pdf" download>Download CV (EN)</a>
+          <a class="btn" href="cv/Klemen_Lebenslauf_DE.pdf" download>Download Lebenslauf (DE)</a>
+        </div>
+      </div>
+      <div class="person">
+        <img src="photos/saso.jpg" alt="Sašo">
+        <h3>Sašo</h3>
+        <div class="links">
+          <a class="btn" href="cv/Saso_Jakob_CV_Austria.pdf" download>Download CV (EN)</a>
+          <a class="btn" href="cv/Saso_Jakob_Lebenslauf_Austria_DE.pdf" download>Download Lebenslauf (DE)</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>Contact: sasojakob99@gmail.com</footer>
+  </div>
+</main>
+
+<script>
+  // Simple falling snow
+  (function () {
+    const host = document.getElementById('snow');
+    const count = 80;
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      const size = 2 + Math.random() * 5;
+      f.style.width = f.style.height = size + 'px';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      f.style.animationDuration = (8 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 20) + 's';
+      host.appendChild(f);
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      host.style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>
